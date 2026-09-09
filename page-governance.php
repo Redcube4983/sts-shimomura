@@ -293,7 +293,7 @@ Template Name: page-governance
 								<p>当社は、情報セキュリティに関わる法令違反、契約違反および事故が発生した場合には適切に対処し、再発防止に努めます。</p>
 							</li>
 						</ol>
-						<p class="signature">2024年5日<br>下村特殊精工株式会社<br>代表取締役社長　森 義昭</p>
+						<p class="signature">2026年7月<br>下村特殊精工株式会社<br>代表取締役社長</p>
                     </section>
 			</div>
 		</div>
