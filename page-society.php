@@ -82,7 +82,7 @@ Template Name: page-society
 					</section>
 					<section class="nomalBgArea">
 						<h3>健康経営体制</h3>
-						<img src="<?php echo get_template_directory_uri(); ?>/images/society/society-image05.svg" class="img-responsive block-center health-management-image" alt="健康経営体制　組織図">
+						<img src="<?php echo get_template_directory_uri(); ?>/images/society/society-image05.jpg" class="img-responsive block-center health-management-image" alt="健康経営体制　組織図">
 					</section>
 					<section class="nomalBgArea">
 						<h3>ダイバーシティの推進</h3>
