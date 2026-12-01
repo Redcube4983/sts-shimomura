@@ -79,9 +79,13 @@ $(window).on('load resize', function () {
    // SPの処理
    if ($('.js-sp-btnMenu').hasClass("is-open")) {
       //open表示中の場合
-      scrollPos = window.pageYOffset;
-      $body.css('top', -scrollPos + 'px');
-      $html.addClass('is-fixed');
+      // 既に固定中なら pageYOffset は 0 になっているため、保存済みの位置を上書きしない
+      // （スマホでアドレスバーの伸縮による resize が起きるとページ先頭に戻ってしまう不具合の対策）
+      if (!$html.hasClass('is-fixed')) {
+        scrollPos = window.pageYOffset;
+        $body.css('top', -scrollPos + 'px');
+        $html.addClass('is-fixed');
+      }
         
     } else {
       //open非表示の場合

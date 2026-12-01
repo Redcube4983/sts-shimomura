@@ -55,7 +55,8 @@
 <!--modify start-->
 <link href="<?php echo get_template_directory_uri(); ?>/common/css/modal.css" rel="stylesheet">
 <!--modify end-->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="<?php echo get_template_directory_uri(); ?>/common/js/jquery-4.0.0.js"></script>
+<script src="<?php echo get_template_directory_uri(); ?>/common/js/jquery4-compat.js"></script>
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9K1V7QV08"></script>

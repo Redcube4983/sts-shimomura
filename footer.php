@@ -179,17 +179,31 @@
             //リンク先が#か空だったらhtmlに
             var hash = href == "#" || href == "" ? 'html' : href;
             //スクロール実行
-            scrollToAnker(hash);
-            //リンク無効化
-            return false;
+            //スクロール実行（リンク先が見つかった場合のみリンク無効化）
+            if (scrollToAnker(hash)) {
+                return false;
+            }
         });
         
         // 関数：スムーススクロール
         // 指定したアンカー(#ID)へアニメーションでスクロール
         function scrollToAnker(hash) {
-            var target = $(hash);
+            var target;
+            if (hash === 'html') {
+                target = $('html');
+            } else {
+                // 日本語などエンコードされたハッシュやセレクタとして不正な文字でもエラーにしない
+                var id = String(hash).replace(/^#/, '');
+                try { id = decodeURIComponent(id); } catch (e) {}
+                target = $(document.getElementById(id));
+            }
+            // リンク先が存在しない場合は何もしない
+            if (!target.length) {
+                return false;
+            }
             var position = target.offset().top - 75;
             $('body,html').stop().animate({scrollTop:position}, 800);
+            return true;
         }
         })
 </script>
@@ -222,7 +236,7 @@
             });
         </script>
     <?php elseif (is_page('simulation')) : ?>
-        <!-- jQueryUI ver1.11.4 and Plugin-->
+        <!-- jQueryUI ver1.11.4 and Plugin（jQuery 4 では jquery4-compat.js が必要）-->
         <script type="text/javascript" src="<?php echo get_template_directory_uri(); ?>/common/js/jqui/jquery-ui.min.js"></script>
         <link rel="stylesheet" type="text/css" href="<?php echo get_template_directory_uri(); ?>/common/js/jqui/jquery-ui.min.css">
         <link rel="stylesheet" type="text/css" href="<?php echo get_template_directory_uri(); ?>/common/js/jqui/jquery-ui.structure.css">
@@ -250,7 +264,7 @@
 $(document).ready(function() {
   if(location.pathname != "/") {
     $('.gnav a[href^="/' + location.pathname.split("/")[1] + '"]').addClass('active');
-  } else $('.gnav a:eq(0)').addClass('active');
+  } else $('.gnav a').first().addClass('active');
 });
 // スマホナビ
 $(function(){

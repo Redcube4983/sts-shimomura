@@ -177,7 +177,7 @@ $(function(){
 			}
 			$('#enq_arrow' + level).html('<img src="/wp-content/themes/shimomura/images/products/simulation/arrow.png" alt="" />');
 			$('#enq_level' + nextLevel).html(htmlButtons);
-			$($.support.checkOn ? 'html' : 'body').animate( { scrollTop: $('#enq_level' + nextLevel).offset().top }, 1000, 'linear' );
+			$('html, body').animate( { scrollTop: $('#enq_level' + nextLevel).offset().top }, 1000, 'linear' );
 		} else {
 			for( var keyP in spec ){
 				var flg = 1;
@@ -205,7 +205,7 @@ $(function(){
 				html += "<tr><td>" + attention[ans] + "</td></tr>\n";
 			}
 			$('#tbody_result').html(html);
-			$($.support.checkOn ? 'html' : 'body').animate( { scrollTop: $('#tbody_result').offset().top }, 1000, 'linear' );
+			$('html, body').animate( { scrollTop: $('#tbody_result').offset().top }, 1000, 'linear' );
 		}
 	});
 });
