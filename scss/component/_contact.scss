@@ -480,3 +480,25 @@ ul, ol {
   flex-direction: column;
   gap: 10px;
 }
+#pageContents .mw_wp_form_complete{
+	text-align: center;
+}
+#pageContents .mw_wp_form_complete h2{
+	border: 0;
+	text-align: center;
+	font-size: 2rem;
+	@include mq(md) {
+		font-size: 2.3rem;
+	}
+}
+#pageContents .mw_wp_form_complete p.c-secLead {
+    text-align: center;
+    font-size: 1.4rem;
+    line-height: 2;
+	@include mq(md) {
+		font-size:1.6rem;
+	}
+}
+#pageContents .mw_wp_form_complete .c-btn{
+	text-align: center;
+}

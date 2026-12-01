@@ -13,9 +13,6 @@ Template Name: contact02
 <div class="container contactContet">
     <?php get_breadcrumb(); ?>
     <div id="pageContents" class="col-xs-12 col-sm-12 col-md-12">
-		<div class="contactIndex">
-        	<h2><span>Contact Us</span>どんなことでもお気軽にお問い合わせください。</h2>
-            <div id="contactBlock">
                 <?php if (have_posts()): ?>
 					<?php while (have_posts()) : the_post(); ?>
 					<?php the_content(); ?>
@@ -23,7 +20,6 @@ Template Name: contact02
 				<?php else: ?>
 				<!-- 投稿が無い場合の処理 -->
 				<?php endif; ?>
-	        </div>
     </div>
 </div>
 </section>
